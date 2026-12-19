@@ -12,7 +12,7 @@ function Sidebar() {
     let items = [];
 
     if (isProjects) {
-        title = "Projects";
+        title = "프로젝트";
         items = [
             { label: "On-Sil", path: "/projects/on-sil" },
             { label: "Java Bean", path: "/projects/java-bean" },
@@ -21,28 +21,28 @@ function Sidebar() {
     }
 
     if (isAbout) {
-        title = "About";
+        title = "소개";
         items = [
-            { label: "Introduce", path: "/about/introduce" },
-            { label: "TechStack", path: "/about/tech-stack" },
+            { label: "자기소개", path: "/about/introduce" },
+            { label: "기술 스택", path: "/about/tech-stack" },
         ];
     }
 
     if (isContact) {
-        title = "Contact";
+        title = "연락처";
         items = [
-            { label: "Contact info", path: "/contact" }
+            { label: "연락처 정보", path: "/contact" }
         ]
     }
 
-  return (
+    return (
         <aside className="sidebar">
             <h2 className="sidebar-title">{title}</h2>
 
-            <nav className="sidebar-nav">
+            <nav aria-label={`${title} 메뉴`}>
                 <ul className="sidebar-menu">
                     {items.map((item) => (
-                        <li key={item.path} className="sidebar-item">
+                        <li key={item.path}>
                             <NavLink
                                 to={item.path}
                                 className="sidebar-link"

@@ -2,9 +2,13 @@
     display: flex;
 }
 
-.sidebar {
-    width: 220px;
-    min-height: calc(100vh - 68px);
-    padding: 40px 24px;
-    border-right: 1px solid #E5E7EB;
+.layout > main {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 740px) {
+    .layout {
+        flex-direction: column;
+    }
 }

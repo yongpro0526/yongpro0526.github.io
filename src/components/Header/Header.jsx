@@ -40,6 +40,11 @@ function Header() {
                     <li><NavLink to="/about" onClick={closeMenu}>About</NavLink></li>
                     <li><NavLink to="/projects" onClick={closeMenu}>Projects</NavLink></li>
                     <li><NavLink to="/contact" onClick={closeMenu}>Contact</NavLink></li>
+                    <li>
+                        <button className="header-theme-button" type="button" disabled>
+                            다크모드
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </header>

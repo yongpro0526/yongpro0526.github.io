@@ -1,15 +1,10 @@
+import { MdDownload } from "react-icons/md";
 import ProjectDetailLayout from "../../../components/ProjectDetailLayout/ProjectDetailLayout";
 
 function OnSil() {
     const sections = {
         overview: (
             <>
-                <p>
-                    On-Sil은 혼자 공부할 때 발생하기 쉬운 중도 포기를 줄이고,
-                    스터디원들이 서로의 참여를 확인하며 목표를 달성할 수 있도록 만든
-                    원격 스터디 플랫폼입니다.
-                </p>
-
                 <dl>
                     <div>
                         <dt>개발 기간</dt>
@@ -31,6 +26,7 @@ function OnSil() {
                         <dd>React, Spring Boot, MyBatis, MySQL, AWS</dd>
                     </div>
                 </dl>
+                <p>스터디룸에서 게시판, 일정, 출석, 과제 기능을 이용할 수 있습니다.</p>
             </>
         ),
         "my-role": (
@@ -66,7 +62,7 @@ function OnSil() {
         "tech-stack": (
             <div className="project-tech-list">
                 <div className="project-tech-category">
-                    <h3>Frontend</h3>
+                    <h3>프론트엔드</h3>
 
                     <div className="project-tech-item">
                         <strong>React</strong>
@@ -78,7 +74,7 @@ function OnSil() {
                 </div>
 
                 <div className="project-tech-category">
-                    <h3>Backend</h3>
+                    <h3>백엔드</h3>
 
                     <div className="project-tech-item">
                         <strong>Spring Boot</strong>
@@ -98,7 +94,7 @@ function OnSil() {
                 </div>
 
                 <div className="project-tech-category">
-                    <h3>Database</h3>
+                    <h3>데이터베이스</h3>
 
                     <div className="project-tech-item">
                         <strong>MySQL</strong>
@@ -110,7 +106,7 @@ function OnSil() {
                 </div>
 
                 <div className="project-tech-category">
-                    <h3>Infrastructure</h3>
+                    <h3>인프라</h3>
 
                     <div className="project-tech-item">
                         <strong>AWS</strong>
@@ -122,7 +118,7 @@ function OnSil() {
                 </div>
 
                 <div className="project-tech-category">
-                    <h3>Tools</h3>
+                    <h3>협업 도구</h3>
 
                     <div className="project-tech-item">
                         <strong>Git / GitHub</strong>
@@ -151,14 +147,21 @@ function OnSil() {
                 <h3>핵심 설계</h3>
                 <p>
                     게시판은 게시글, 댓글, 첨부파일 테이블을 분리하여 관리했고,
-                    일정 기능은 일반 일정과 스터디 일정을 분리하여 각각의 역할에 맞게 관리했습니다.
+                    게시판 메뉴는 작성자나 방장에게만 표시하고, 서버에서는 요청자와
+                    저장된 작성자·방장 정보를 비교해 권한이 없는 요청을 거절했습니다.
+                </p>
+                <p>
+                    출석 연계 요구사항을 반영해 제목·기간·유형 중심의 일반 일정과
+                    회차·스터디 시간·출석 기준을 담는 스터디 일정을 분리했습니다.
+                    서버에서 두 일정 데이터를 공통 이벤트 응답으로 변환해,
+                    화면에서는 FullCalendar로 같은 형식의 일정을 표시하도록 구현했습니다.
                 </p>
             </>
         ),
         features: (
             <>
                 <section>
-                    <h3>Board</h3>
+                    <h3>게시판</h3>
 
                     <p>
                         공지, 일반, 질문, 자료 게시판을 구분하여
@@ -175,7 +178,7 @@ function OnSil() {
                 </section>
 
                 <section>
-                    <h3>Calendar</h3>
+                    <h3>일정 관리</h3>
 
                     <p>
                         일반 일정과 스터디 일정을 구분하여
@@ -191,7 +194,7 @@ function OnSil() {
                 </section>
 
                 <section>
-                    <h3>My Page</h3>
+                    <h3>마이페이지</h3>
 
                     <p>
                         스터디룸별 닉네임과 최근 활동을 확인하고
@@ -206,7 +209,7 @@ function OnSil() {
                 </section>
 
                 <section>
-                    <h3>Members</h3>
+                    <h3>스터디원 관리</h3>
 
                     <p>
                         방장이 스터디원을 관리하고,
@@ -225,51 +228,23 @@ function OnSil() {
         troubleshooting: (
             <>
                 <section>
-                    <h3>일반 일정과 스터디 일정 구조 분리</h3>
-
-                    <h4>문제</h4>
-                    <p></p>
-
-                    <h4>분석</h4>
-                    <p></p>
-
-                    <h4>해결</h4>
-                    <p></p>
-
-                    <h4>결과</h4>
-                    <p></p>
+                    <h3>게시글 조회수가 두 번 증가하는 문제</h3>
+                    <p>
+                        개발 환경에서 게시글 상세 조회 시 조회수가 두 번 증가했습니다.
+                        React의 StrictMode로 관련 요청이 중복 실행되는 것을 확인했고,
+                        당시에는 StrictMode를 제거해 개발 환경의 현상을 해소했습니다.
+                        중복 요청에도 조회수가 의도대로 집계되도록 서버에서 처리하는 것은
+                        추가 개선 과제로 남겼습니다.
+                    </p>
                 </section>
 
                 <section>
-                    <h3>게시판 권한 검증 로직 개선</h3>
-
-                    <h4>Problem</h4>
-                    <p></p>
-
-                    <h4>Cause</h4>
-                    <p></p>
-
-                    <h4>Solution</h4>
-                    <p></p>
-
-                    <h4>Result</h4>
-                    <p></p>
-                </section>
-
-                <section>
-                    <h3>게시글 고정 처리 개선</h3>
-
-                    <h4>Problem</h4>
-                    <p></p>
-
-                    <h4>Cause</h4>
-                    <p></p>
-
-                    <h4>Solution</h4>
-                    <p></p>
-
-                    <h4>Result</h4>
-                    <p></p>
+                    <h3>게시글 작성 시간이 다르게 표시되는 문제</h3>
+                    <p>
+                        게시글 작성 시간이 예상과 다르게 표시되어 API 응답부터 화면까지
+                        시간 처리 과정을 확인했습니다. 화면에서 별도로 시간을 보정하면서
+                        표시값이 달라진 것을 확인해 해당 보정 로직을 제거했습니다.
+                    </p>
                 </section>
             </>
         ),
@@ -294,7 +269,23 @@ function OnSil() {
         ),
     };
 
-    return <ProjectDetailLayout title="On-Sil" sections={sections} />
+    return (
+        <ProjectDetailLayout
+            title="On-Sil"
+            summary="스터디 모집부터 참여 후 학습 관리까지 연결하는 온라인 스터디 플랫폼입니다."
+            sections={sections}
+            actions={
+                <a
+                    className="project-download"
+                    href={`${import.meta.env.BASE_URL}documents/portfolio.pdf`}
+                    download
+                >
+                    <MdDownload aria-hidden="true" />
+                    포트폴리오 PDF 다운로드
+                </a>
+            }
+        />
+    );
 }
 
 export default OnSil;

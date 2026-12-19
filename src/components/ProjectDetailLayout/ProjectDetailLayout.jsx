@@ -3,56 +3,62 @@ import "./ProjectDetailLayout.css";
 const projectSections = [
     {
         id: "overview",
-        title: "Overview",
-        subtitle: "프로젝트 개요",
+        title: "프로젝트 개요",
     },
     {
         id: "my-role",
-        title: "My Role",
-        subtitle: "담당 역할",
+        title: "담당 역할",
     },
     {
         id: "tech-stack",
-        title: "Tech Stack",
-        subtitle: "기술 스택",
+        title: "기술 스택",
     },
     {
         id: "architecture",
-        title: "Architecture",
-        subtitle: "구조 설계",
+        title: "구조 설계",
     },
     {
         id: "features",
-        title: "Features",
-        subtitle: "주요 기능",
+        title: "주요 기능",
     },
     {
         id: "troubleshooting",
-        title: "Troubleshooting",
-        subtitle: "트러블슈팅",
+        title: "문제 해결",
     },
     {
         id: "retrospective",
-        title: "Retrospective",
-        subtitle: "회고",
+        title: "회고",
     },
 ];
 
-function ProjectDetailLayout({ title, sections }) {
-    return (
-        <main className="project-detail">
-            <h1>{title}</h1>
+function ProjectDetailLayout({ title, sections, summary, actions }) {
+    const visibleSections = projectSections.filter(({ id }) => sections?.[id]);
 
-            {projectSections.map((section) => (
-                <section className="project-section" id={section.id} key={section.id}>
-                    <header className="project-section-header">
-                        <h2>{section.title}</h2>
-                        <p>{section.subtitle}</p>
-                    </header>
-                    {sections?.[section.id]}
+    return (
+        <article className="project-detail">
+            <header className="project-detail-intro">
+                <h1>{title}</h1>
+                {summary && <p>{summary}</p>}
+                {actions}
+            </header>
+
+            {visibleSections.length > 1 && (
+                <nav className="project-toc" aria-label="프로젝트 목차">
+                    <ul>
+                        {visibleSections.map(({ id, title: sectionTitle }) => (
+                            <li key={id}><a href={`#${id}`}>{sectionTitle}</a></li>
+                        ))}
+                    </ul>
+                </nav>
+            )}
+
+            {visibleSections.map(({ id, title: sectionTitle }) => (
+                <section className="project-section" id={id} key={id}>
+                    <h2>{sectionTitle}</h2>
+                    <div className="project-section-body">{sections[id]}</div>
                 </section>
             ))}
-        </main>
+        </article>
     );
 }
 

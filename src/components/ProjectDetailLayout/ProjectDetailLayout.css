@@ -1,25 +1,194 @@
+.layout > main:has(> .project-detail) {
+    min-width: 0;
+}
+
 .project-detail {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 80px 24px 120px;
+    max-width: 980px;
+    margin-inline: auto;
+    padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px) 72px;
+    overflow-wrap: anywhere;
+}
+
+.project-detail-intro {
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid #dbe7fb;
+    border-radius: 18px;
+    background: #f1f6ff;
+}
+
+.project-detail-intro h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.project-detail-intro p {
+    margin-top: 14px;
+    color: #334155;
+}
+
+.project-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    background: #1d4ed8;
+    color: #fff;
+    font-weight: 700;
+}
+
+.project-download svg {
+    flex: none;
+    font-size: 1.25rem;
+}
+
+.project-download:hover {
+    background: #1e40af;
+}
+
+.project-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.project-toc a {
+    display: block;
+    padding: 7px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: #334155;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.project-toc a:hover {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.project-detail a:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 3px;
 }
 
 .project-section {
-    margin-top: 96px;
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: 20px;
 }
 
-.project-section:first-of-type {
-    margin-top: 48px;
+.project-section > h2 {
+    margin-bottom: 18px;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    letter-spacing: -0.025em;
 }
 
-.project-section-header {
-    margin-bottom: 32px;
+.project-section-body {
+    display: grid;
+    gap: 14px;
+    color: #334155;
+    line-height: 1.75;
 }
 
-.project-section-header h2 {
-    margin-bottom: 8px;
+.project-section-body :is(p, ul) {
+    max-inline-size: 68ch;
+    color: inherit;
 }
 
-.project-section-header p {
-    color: #6B7280;
+.project-section-body h3 {
+    color: var(--color-text);
+    font-size: 1.125rem;
+}
+
+.project-section-body > h3:not(:first-child) {
+    margin-top: 8px;
+}
+
+.project-section-body ul {
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+}
+
+.project-section-body li + li {
+    margin-top: 4px;
+}
+
+.project-section-body dl,
+.project-tech-list,
+#features > .project-section-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 12px;
+}
+
+.project-section-body dl > div,
+.project-tech-category,
+.project-section-body > section {
+    padding: 16px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.project-section-body dt {
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.project-section-body dd {
+    margin-top: 4px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.project-tech-item,
+.project-section-body > section :is(p, ul) {
+    margin-top: 8px;
+}
+
+@media (max-width: 740px) {
+    .layout:has(> main > .project-detail) {
+        flex-direction: column;
+    }
+
+    .layout:has(> main > .project-detail) > .sidebar {
+        width: auto;
+        min-height: 0;
+        padding: 14px 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .layout:has(> main > .project-detail) .sidebar-title {
+        margin-bottom: 8px;
+    }
+
+    .layout:has(> main > .project-detail) .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .layout:has(> main > .project-detail) .sidebar-item {
+        margin: 0;
+    }
+
+    .header:has(+ .layout > main > .project-detail) {
+        height: auto;
+        min-height: 68px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        padding: 12px 16px;
+    }
+
+    .header:has(+ .layout > main > .project-detail) .header-menu {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
 }

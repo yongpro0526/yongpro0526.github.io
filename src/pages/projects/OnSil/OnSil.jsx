@@ -1,4 +1,5 @@
 import { MdDownload } from "react-icons/md";
+import calendarScreenshot from "../../../assets/images/on-sil-calendar.png";
 import ProjectDetailLayout from "../../../components/ProjectDetailLayout/ProjectDetailLayout";
 
 function OnSil() {
@@ -156,6 +157,16 @@ function OnSil() {
                     서버에서 두 일정 데이터를 공통 이벤트 응답으로 변환해,
                     화면에서는 FullCalendar로 같은 형식의 일정을 표시하도록 구현했습니다.
                 </p>
+                <figure className="on-sil-screenshot">
+                    <img
+                        src={calendarScreenshot}
+                        alt="왼쪽 월간 달력과 오른쪽 일정 목록에 일반 일정과 회차별 스터디 일정이 표시된 화면"
+                        width={1631}
+                        height={750}
+                        loading="lazy"
+                    />
+                    <figcaption>일반 일정과 스터디 일정을 함께 보여주는 월간 달력</figcaption>
+                </figure>
             </>
         ),
         features: (

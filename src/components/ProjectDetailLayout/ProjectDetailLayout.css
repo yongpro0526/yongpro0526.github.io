@@ -95,6 +95,19 @@
     color: inherit;
 }
 
+.on-sil-screenshot img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.on-sil-screenshot figcaption {
+    margin-top: 6px;
+    color: var(--color-subtext);
+    font-size: 0.875rem;
+}
+
 .project-section-body h3 {
     color: var(--color-text);
     font-size: 1.125rem;

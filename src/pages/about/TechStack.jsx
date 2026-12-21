@@ -15,9 +15,10 @@ import vscodeIcon from "../../assets/icons/vscode.svg"
 
 import "./TechStack.css"
 
-function TechIcon({ src, size = 24 }) {
+function TechIcon({ src, size = 24, className }) {
     return (
         <img
+            className={className}
             src={src}
             alt=""
             width={size}
@@ -60,7 +61,7 @@ const techStacks = [
     {
         category: "DevOps",
         skills: [
-            { name: "AWS", icon: <TechIcon src={awsIcon} /> },
+            { name: "AWS", icon: <TechIcon src={awsIcon} className="tech-icon-aws" /> },
         ],
     },
     {
@@ -68,7 +69,7 @@ const techStacks = [
         skills: [
             { name: "npm", icon: <TechIcon src={npmIcon} size={30} /> },
             { name: "Git", icon: <TechIcon src={gitIcon} /> },
-            { name: "GitHub", icon: <TechIcon src={githubIcon} /> },
+            { name: "GitHub", icon: <TechIcon src={githubIcon} className="tech-icon-github" /> },
             { name: "IntelliJ IDEA", icon: <TechIcon src={intellijIcon} /> },
             { name: "VS Code", icon: <img src={vscodeIcon} alt="" width={24} height={24} /> },
         ]

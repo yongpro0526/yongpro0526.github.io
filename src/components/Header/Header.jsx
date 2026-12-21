@@ -48,6 +48,14 @@ function Header() {
                 이용훈
             </NavLink>
             <button
+                className="header-theme-button"
+                type="button"
+                aria-label={theme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환"}
+                onClick={toggleTheme}
+            >
+                {theme === "dark" ? <MdLightMode aria-hidden="true" /> : <MdDarkMode aria-hidden="true" />}
+            </button>
+            <button
                 ref={menuButton}
                 type="button"
                 className="header-menu-toggle"
@@ -67,16 +75,6 @@ function Header() {
                     <li><NavLink to="/about" onClick={closeMenu}>About</NavLink></li>
                     <li><NavLink to="/projects" onClick={closeMenu}>Projects</NavLink></li>
                     <li><NavLink to="/contact" onClick={closeMenu}>Contact</NavLink></li>
-                    <li>
-                        <button
-                            className="header-theme-button"
-                            type="button"
-                            aria-label={theme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환"}
-                            onClick={toggleTheme}
-                        >
-                            {theme === "dark" ? <MdLightMode aria-hidden="true" /> : <MdDarkMode aria-hidden="true" />}
-                        </button>
-                    </li>
                 </ul>
             </nav>
         </header>

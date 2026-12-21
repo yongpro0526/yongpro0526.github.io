@@ -4,12 +4,12 @@
     border-bottom: 1px solid var(--color-border);
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 8px;
 }
 
 .header-logo {
-    margin: 0;
+    margin-inline-end: auto;
     font-size: 20px;
     font-weight: 700;
 }
@@ -70,7 +70,6 @@
 @media (max-width: 740px) {
     .header {
         flex-wrap: wrap;
-        gap: 8px 16px;
         padding-block: 10px;
     }
 
@@ -83,6 +82,10 @@
         border-radius: 8px;
         color: var(--color-text);
         font-size: 24px;
+    }
+
+    .header-theme-button {
+        border: 1px solid var(--color-border);
     }
 
     .header-nav {

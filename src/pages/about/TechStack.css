@@ -80,8 +80,16 @@
     overflow-wrap: anywhere;
 }
 
-:root[data-theme="dark"] .tech-icon {
-    background: #f1f5f9;
+:root[data-theme="dark"] .tech-icon-github {
+    filter: invert(1);
+}
+
+:root[data-theme="dark"] .tech-icon-aws {
+    width: 30px;
+    height: 30px;
+    padding: 3px;
+    border-radius: 50%;
+    background: #a7b7cc;
 }
 
 @media (max-width: 740px) {

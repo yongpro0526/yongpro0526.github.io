@@ -23,7 +23,7 @@
     align-items: center;
     gap: 10px;
 
-    color: #374151;
+    color: var(--color-muted);
     text-decoration: none;
 }
 

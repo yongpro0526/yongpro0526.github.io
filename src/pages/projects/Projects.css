@@ -14,7 +14,7 @@
 
 .projects-header p {
     margin: 0;
-    color: #6B7280;
+    color: var(--color-subtext);
 }
 
 .project-grid {
@@ -38,7 +38,7 @@
 
 .project-card p {
     margin: 0 0 16px;
-    color: #6B7280;
+    color: var(--color-subtext);
 }
 
 .project-card a {
@@ -47,7 +47,7 @@
     align-self: flex-start;
     min-height: 44px;
     margin-top: auto;
-    color: #1e40af;
+    color: var(--color-accent-text);
     font-weight: 600;
 }
 

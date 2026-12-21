@@ -39,27 +39,31 @@
 }
 
 .header-menu a:hover {
-    background: #f1f5f9;
+    background: var(--color-hover);
 }
 
 .header-menu a.active {
-    background: #e4edff;
-    color: #1e40af;
+    background: var(--color-accent-surface);
+    color: var(--color-accent-text);
     font-weight: 700;
 }
 
 .header-theme-button {
-    padding: 8px 12px;
-    color: #475569;
-    font-size: 15px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--color-muted);
+    font-size: 22px;
 }
 
-.header-theme-button:disabled {
-    cursor: default;
+.header-theme-button:hover {
+    background: var(--color-hover);
 }
 
 .header :is(a, button):focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
 

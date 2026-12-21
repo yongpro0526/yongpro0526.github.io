@@ -3,6 +3,7 @@
 =========================== */
 
 :root {
+    color-scheme: light;
     /* Layout */
     --max-width: 1200px;
 
@@ -12,9 +13,32 @@
     --color-subtext: #6B7280;
     --color-border: #E5E7EB;
     --color-background: #FFFFFF;
+    --color-surface: #f8fafc;
+    --color-hover: #eef2f7;
+    --color-muted: #334155;
+    --color-accent-surface: #e4edff;
+    --color-accent-border: #dbe7fb;
+    --color-accent-text: #1e40af;
+    --color-button: #1d4ed8;
+    --color-button-hover: #1e40af;
 
     /* Animation */
     --transition: 0.3s ease;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-primary: #93c5fd;
+    --color-text: #f1f5f9;
+    --color-subtext: #aab8ca;
+    --color-border: #344258;
+    --color-background: #101826;
+    --color-surface: #182335;
+    --color-hover: #26354c;
+    --color-muted: #cbd5e1;
+    --color-accent-surface: #203758;
+    --color-accent-border: #365580;
+    --color-accent-text: #bfdbfe;
 }
 
 /* ===========================

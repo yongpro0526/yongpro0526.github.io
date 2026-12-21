@@ -7,9 +7,9 @@
 
 .project-detail-intro {
     padding: clamp(22px, 4vw, 42px);
-    border: 1px solid #dbe7fb;
+    border: 1px solid var(--color-accent-border);
     border-radius: 18px;
-    background: #f1f6ff;
+    background: var(--color-accent-surface);
 }
 
 .project-detail-intro h1 {
@@ -20,7 +20,7 @@
 
 .project-detail-intro p {
     margin-top: 14px;
-    color: #334155;
+    color: var(--color-muted);
 }
 
 .project-download {
@@ -30,7 +30,7 @@
     margin-top: 22px;
     padding: 10px 16px;
     border-radius: 9px;
-    background: #1d4ed8;
+    background: var(--color-button);
     color: #fff;
     font-weight: 700;
 }
@@ -41,7 +41,7 @@
 }
 
 .project-download:hover {
-    background: #1e40af;
+    background: var(--color-button-hover);
 }
 
 .project-toc ul {
@@ -56,18 +56,18 @@
     padding: 7px 12px;
     border: 1px solid var(--color-border);
     border-radius: 8px;
-    color: #334155;
+    color: var(--color-muted);
     font-size: 0.875rem;
     font-weight: 600;
 }
 
 .project-toc a:hover {
-    background: #eff6ff;
-    color: #1e40af;
+    background: var(--color-accent-surface);
+    color: var(--color-accent-text);
 }
 
 .project-detail a:focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid var(--color-primary);
     outline-offset: 3px;
 }
 
@@ -87,7 +87,7 @@
 .project-section-body {
     display: grid;
     gap: 14px;
-    color: #334155;
+    color: var(--color-muted);
     line-height: 1.75;
 }
 
@@ -128,11 +128,11 @@
     padding: 16px 18px;
     border: 1px solid var(--color-border);
     border-radius: 12px;
-    background: #f8fafc;
+    background: var(--color-surface);
 }
 
 .project-section-body dt {
-    color: #475569;
+    color: var(--color-muted);
     font-size: 0.875rem;
     font-weight: 600;
 }

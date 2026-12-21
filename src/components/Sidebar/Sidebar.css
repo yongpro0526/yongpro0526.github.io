@@ -2,7 +2,7 @@
     flex: 0 0 220px;
     padding: 32px 16px;
     border-inline-end: 1px solid var(--color-border);
-    background: #f8fafc;
+    background: var(--color-surface);
 }
 
 .sidebar-title {
@@ -23,24 +23,24 @@
     padding: 9px 12px;
     border-inline-start: 3px solid transparent;
     border-radius: 8px;
-    color: #374151;
+    color: var(--color-muted);
     font-size: 15px;
     font-weight: 500;
 }
 
 .sidebar-link:hover {
-    background: #eef2f7;
+    background: var(--color-hover);
 }
 
 .sidebar-link.active {
-    border-inline-start-color: #2563eb;
-    background: #e4edff;
-    color: #1e40af;
+    border-inline-start-color: var(--color-primary);
+    background: var(--color-accent-surface);
+    color: var(--color-accent-text);
     font-weight: 700;
 }
 
 .sidebar-link:focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
 
@@ -70,6 +70,6 @@
     }
 
     .sidebar-link.active {
-        border-bottom-color: #2563eb;
+        border-bottom-color: var(--color-primary);
     }
 }

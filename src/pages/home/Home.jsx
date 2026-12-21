@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
-import { FaJava } from "react-icons/fa";
-import { SiSpringboot, SiReact, SiMysql } from "react-icons/si";
+import javaIcon from "../../assets/icons/java.svg";
+import springBootIcon from "../../assets/icons/spring-boot.svg";
+import reactIcon from "../../assets/icons/react.svg";
+import mysqlIcon from "../../assets/icons/mysql.svg";
 import onSilIcon from "../../assets/images/on-sil-favicon.ico";
 
 import homeHero from "../../assets/images/home-hero.png";
@@ -82,22 +84,22 @@ function Home() {
 
                     <div className="home-tech-list">
                         <div className="home-tech-item">
-                            <FaJava />
+                            <img src={javaIcon} alt="" width={42} height={42} />
                             <span>Java</span>
                         </div>
 
                         <div className="home-tech-item">
-                            <SiSpringboot />
+                            <img src={springBootIcon} alt="" width={42} height={42} />
                             <span>Spring Boot</span>
                         </div>
 
                         <div className="home-tech-item">
-                            <SiReact />
+                            <img src={reactIcon} alt="" width={42} height={42} />
                             <span>React</span>
                         </div>
 
                         <div className="home-tech-item">
-                            <SiMysql />
+                            <img src={mysqlIcon} alt="" width={42} height={42} />
                             <span>MySQL</span>
                         </div>
                     </div>

@@ -166,9 +166,10 @@
     font-weight: 500;
 }
 
-.home-tech-item svg {
+.home-tech-item img {
     width: 42px;
     height: 42px;
+    object-fit: contain;
 }
 
 .home-tech-more {

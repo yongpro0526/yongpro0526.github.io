@@ -1,4 +1,4 @@
-import { MdEmail } from "react-icons/md";
+import { MdArrowForward, MdEmail, MdOpenInNew } from "react-icons/md";
 import { FaGithub } from "react-icons/fa";
 
 import "./Contact.css";
@@ -6,6 +6,7 @@ import "./Contact.css";
 const contacts = [
     {
         title: "Email",
+        action: "이메일 보내기",
         value: "yongpro0526@gmail.com",
         href: "mailto:yongpro0526@gmail.com",
         icon: <MdEmail />,
@@ -13,6 +14,7 @@ const contacts = [
     },
     {
         title: "GitHub",
+        action: "GitHub 프로필 보기",
         value: "github.com/yongpro0526",
         href: "https://github.com/yongpro0526",
         icon: <FaGithub />,
@@ -27,26 +29,27 @@ function Contact() {
 
             <div className="contact-list">
                 {contacts.map((contact) => (
-                    <section
+                    <a
                         className="contact-item"
                         key={contact.title}
+                        href={contact.href}
+                        target={contact.external ? "_blank" : undefined}
+                        rel={contact.external ? "noopener noreferrer" : undefined}
                     >
+                        <span className="contact-icon" aria-hidden="true">
+                            {contact.icon}
+                        </span>
                         <h2>{contact.title}</h2>
-
-                        <a
-                            href={contact.href}
-                            target={contact.external ? "_blank" : undefined}
-                            rel={contact.external ? "noopener noreferrer" : undefined}
-                        >
-                            <span className="contact-icon">
-                                {contact.icon}
-                            </span>
-
-                            <span className="contact-value">
-                                {contact.value}
-                            </span>
-                        </a>
-                    </section>
+                        <span className="contact-value">{contact.value}</span>
+                        <span className="contact-action">
+                            {contact.action}
+                            {contact.external ? (
+                                <MdOpenInNew aria-hidden="true" />
+                            ) : (
+                                <MdArrowForward aria-hidden="true" />
+                            )}
+                        </span>
+                    </a>
                 ))}
             </div>
         </section>

@@ -1,37 +1,87 @@
 .contact {
-    max-width: 900px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 80px 24px 120px;
+    padding: clamp(28px, 6vw, 80px) clamp(16px, 4vw, 32px) clamp(48px, 9vw, 120px);
 }
 
 .contact > h1 {
-    margin: 0 0 48px;
+    position: relative;
+    margin: 0 0 clamp(24px, 4vw, 40px);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.contact > h1::after {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-primary);
+    content: "";
 }
 
 .contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 16px;
+}
+
+.contact-item {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    align-items: flex-start;
+    gap: 8px;
+    padding: clamp(18px, 4vw, 32px);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-surface);
+}
+
+.contact-item:hover {
+    border-color: var(--color-primary);
+}
+
+.contact-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 .contact-item h2 {
-    margin: 0 0 12px;
-}
-
-.contact-item a {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-
-    color: var(--color-muted);
-    text-decoration: none;
+    font-size: 1.25rem;
 }
 
 .contact-icon {
-    display: flex;
-    align-items: center;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--color-accent-surface);
+    color: var(--color-accent-text);
+    font-size: 24px;
 }
 
 .contact-value {
-    line-height: 1.5;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--color-accent-text);
+    font-weight: 700;
+}
+
+.contact-item:hover .contact-action {
+    text-decoration: underline;
 }

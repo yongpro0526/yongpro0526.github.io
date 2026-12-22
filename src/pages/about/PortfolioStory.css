@@ -1,0 +1,36 @@
+.portfolio-story {
+    max-width: 980px;
+    margin-inline: auto;
+    padding: clamp(28px, 6vw, 80px) clamp(16px, 4vw, 32px) clamp(48px, 9vw, 120px);
+}
+
+.portfolio-story h1 {
+    margin-bottom: clamp(24px, 4vw, 40px);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+}
+
+.portfolio-story section + section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+.portfolio-story h2 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+.portfolio-story p {
+    color: var(--color-muted);
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-story p + p {
+    margin-top: 12px;
+}

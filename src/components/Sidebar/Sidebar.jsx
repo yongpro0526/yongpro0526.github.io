@@ -25,6 +25,7 @@ function Sidebar() {
         items = [
             { label: "자기소개", path: "/about/introduce" },
             { label: "기술 스택", path: "/about/tech-stack" },
+            { label: "포트폴리오 제작기", path: "/about/portfolio-story" },
         ];
     }
 

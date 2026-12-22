@@ -41,6 +41,7 @@ jobs:
             about
             about/introduce
             about/tech-stack
+            about/portfolio-story
             projects
             projects/on-sil
             projects/java-bean
